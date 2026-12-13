@@ -1,0 +1,57 @@
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime logs
+logs/
+*.log
+
+# Generated data
+data/landing/*
+data/raw/*
+data/processed/*
+data/curated/*
+data/quarantine/*
+
+# Preserve empty data directories
+!data/landing/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/curated/.gitkeep
+!data/quarantine/.gitkeep
+
+# Local DuckDB database
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

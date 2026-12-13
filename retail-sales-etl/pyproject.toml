@@ -1,0 +1,40 @@
+[project]
+name = "retail-sales-etl"
+version = "0.1.0"
+description = "End-to-end retail sales ETL pipeline using Python, Parquet and DuckDB"
+readme = "README.md"
+authors = [
+    { name = "Guru", email = "guruvardhan123@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+retail-sales-etl = "retail_sales_etl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.uv.build-backend]
+module-name = ["retail_sales_etl", "retail_etl"]

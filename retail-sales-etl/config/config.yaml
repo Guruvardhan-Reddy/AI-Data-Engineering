@@ -1,0 +1,39 @@
+
+project:
+  name: retail-sales-etl
+  environment: development
+
+paths:
+  landing: data/landing
+  raw: data/raw
+  processed: data/processed
+  curated: data/curated
+  quarantine: data/quarantine
+  warehouse: warehouse/retail.duckdb
+  logs: logs
+
+pipeline:
+  name: retail_sales_pipeline
+  batch_size: 10000
+  fail_on_empty_file: true
+
+quality:
+  required_columns:
+    - order_id
+    - order_date
+    - customer_id
+    - product_id
+    - product_name
+    - category
+    - quantity
+    - unit_price
+    - discount
+    - region
+    - store_id
+
+  allow_null_customer_id: false
+  allow_null_product_name: false
+  allow_negative_sales: false
+  allow_invalid_order_date: false
+  discount_must_not_exceed_gross: true
+  duplicate_strategy: keep_first
